@@ -17,3 +17,9 @@ The data is specific to Solana DEX pools. Comparisons join snapshots by pool add
 ## Interpretation
 
 An alert requires at least 20% lower USD-valued reserves and 30% higher trailing five-minute volume versus the previous observation. A stale comparison window longer than 30 minutes is excluded. Reserve values change when token prices change, even without withdrawals. The thresholds are illustrative, and results are not trading signals.
+
+## Public demo and screenshots
+
+- [Interactive demo](https://alikirik84.github.io/alisel-liquidity-risk-radar/). The hosted preview uses two timestamped CoinGecko Analyst observations, collected five minutes apart on 1 December 2026. All 20 matching pools were comparable; none crossed both alert thresholds during that interval.
+- [Screenshot: verified Solana observations](https://alikirik84.github.io/alisel-liquidity-risk-radar/screenshots.html#verified-pools).
+- [Screenshot: clearly labeled synthetic alert](https://alikirik84.github.io/alisel-liquidity-risk-radar/screenshots.html#sample-alert).
