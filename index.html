@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALISEL Liquidity Risk Radar</title>
+<style>:root{color-scheme:dark;background:#10151a;color:#eaf0f5;font:16px system-ui,sans-serif}
+body{margin:0}main{width:min(1040px,calc(100% - 32px));margin:3.5rem auto}
+header,.brand{margin-bottom:1rem}.brand{color:#80e0bd;font-weight:750;letter-spacing:.16em}
+h1{margin:0;font-size:clamp(2rem,6vw,3.8rem);line-height:1.06}h2{font-size:1.1rem}
+header p:last-child,footer,.method{color:#a9b7c4}#source{color:#fbd797;border-left:3px solid;padding-left:.7rem}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.table-wrap{overflow:auto;border:1px solid #33414b;border-radius:.5rem}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.85rem;border-bottom:1px solid #26323d;white-space:nowrap}
+th{background:#1c252e;color:#c3d0dc;font-size:.85rem}td{font-variant-numeric:tabular-nums}
+tr:last-child td{border:0}.alert{color:#ffbd74;font-weight:700}.method,footer{font-size:.9rem;line-height:1.55}a{color:#80e0bd}
+</style>
+<main>
+  <header><p class="brand">ALISEL</p><h1>Liquidity Risk Radar</h1><p>Explore two recorded Solana pool observations. See the repository to run the live collector.</p></header>
+  <p id="source" role="status">Loading observations…</p>
+  <section>
+    <div class="section-head"><h2>Solana pools</h2><label><input type="checkbox" id="alerts"> Alerts only</label></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Pool</th><th scope="col">Liquidity</th><th scope="col">Liquidity change</th><th scope="col">5 min volume change</th><th scope="col">Signal</th></tr></thead>
+      <tbody id="pools"></tbody>
+    </table></div>
+    <p class="method">An alert marks a fall of at least 20% in USD-valued pool reserves alongside a rise of at least 30% in five-minute trading volume versus the prior valid observation. Reserve values can change with prices. An alert does not establish a withdrawal or manipulation.</p>
+  </section>
+  <footer>Market data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a> · Solana onchain pools · <a href="https://github.com/Alikirik84/alisel-liquidity-risk-radar">Source code and live setup</a></footer>
+</main>
+<script type="application/json" id="verified-data">{"source":"snapshot","observedAt":1796152844322,"previousAt":1796152541079,"pools":[{"address":"8GhU9seoX3SkwthDMDz9gLnR8tasbsZjfYcMfXZtyUyL","name":"KarenBench / SOL","reserve":60234.2794,"volume":1075.5414013588,"reserveDrop":0.015680885412850558,"volumeGrowth":-0.4040602848096043,"alert":false},{"address":"5ogNiNC1Qv7cDojsGgJnPUBGDfyW1g8n177FGjpi1UQb","name":"ABR / SOL","reserve":5897524.2013,"volume":1151.7113673079,"reserveDrop":0.00047074646668310077,"volumeGrowth":0.24340887492129534,"alert":false},{"address":"FfArbWGfKwz5kE3vcrZvxPDsMrS482s9TWsVVUxuKdV5","name":"LAGTIMUS / SOL","reserve":1462.81,"volume":0,"reserveDrop":0,"volumeGrowth":null,"alert":false},{"address":"7Y99jdLePEcZHggkou757nhv1KGU4VYzfKqrKkGgtw7c","name":"ILLAMA / SOL","reserve":1525.7119,"volume":0,"reserveDrop":0,"volumeGrowth":null,"alert":false},{"address":"8KeaNYCscKbsFssaydZeM3TNZQNuTpZJErQi1s4q88Qu","name":"ABR / SOL","reserve":4013.545,"volume":0,"reserveDrop":-0.0014841061999917428,"volumeGrowth":null,"alert":false},{"address":"HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR","name":"SOL / USDC","reserve":150567.455,"volume":13349.7411420424,"reserveDrop":-0.0017369768763428278,"volumeGrowth":0.24699235218034138,"alert":false},{"address":"83v8iPyZihDEjDdY8RdZddyZNyUtXngz69Lgo9Kt5d6d","name":"SOL / USDC","reserve":18121.6414,"volume":932.9408662357,"reserveDrop":-0.0018919889968609207,"volumeGrowth":-0.4139157232309185,"alert":false},{"address":"4xhLMdWLPbwpjRhrCxz2XhjGzWMTFtqNzQNLPKYVRahX","name":"Chadmas / SOL","reserve":33958.5527,"volume":48.842008233,"reserveDrop":-0.0019313758457755487,"volumeGrowth":-0.6627661404153574,"alert":false},{"address":"Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE","name":"SOL / USDC","reserve":18503239.2054,"volume":128433.448490972,"reserveDrop":-0.0020039010282159324,"volumeGrowth":-0.6784629068117582,"alert":false},{"address":"DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ","name":"SOL / USDC","reserve":2416291.9516,"volume":28263.5414291511,"reserveDrop":-0.0021030922274862104,"volumeGrowth":-0.09043869505736767,"alert":false},{"address":"23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT","name":"USDT / USDC","reserve":1061084.0214,"volume":51679.6067135195,"reserveDrop":-0.00216937282504932,"volumeGrowth":-0.3151951018239873,"alert":false},{"address":"8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj","name":"SOL / USDC 0.01%","reserve":338160.4786,"volume":2163.1969793376,"reserveDrop":-0.00217466229801598,"volumeGrowth":-0.27644768180247337,"alert":false},{"address":"3nMFwZXwY1s1M5s8vYAHqd4wGs4iSxXE4LRoUMMYqEgF","name":"SOL / USDT 0.01%","reserve":584628.4335,"volume":5441.5282306242,"reserveDrop":-0.002325331220530235,"volumeGrowth":-0.24399405563979243,"alert":false},{"address":"8ggRqgfuCZgPWqpp6YoWVKHMmpFsuMsTtANMaCb8adHc","name":"ABR / SOL","reserve":848004.3406,"volume":195.6511599351,"reserveDrop":-0.0026450380875115303,"volumeGrowth":-0.17634879898500233,"alert":false},{"address":"5eMJFok1W8ENwfEL4FrZZiP9BXhTBEHrFAgFCAWhwq2s","name":"PEGE / SOL","reserve":2100.4665,"volume":0.005009076099,"reserveDrop":-0.003982055655573041,"volumeGrowth":-0.9990140940801411,"alert":false},{"address":"HMqPbYC9bodJN2rGDuL7qSSfMBnwpxzK31GKjf24DPcP","name":"ABR / SOL","reserve":3558185.8149,"volume":2727.936942178,"reserveDrop":-0.005206622023469828,"volumeGrowth":-0.9178401015415154,"alert":false},{"address":"5ayUtxMZkWNc4zsFJRKteX8A6UdrzMpcFfUDY5UsGDjm","name":"SICLA / SOL","reserve":90849.1527,"volume":4520.4106756416,"reserveDrop":-0.007825689147316777,"volumeGrowth":-0.16239411486771502,"alert":false},{"address":"2ubbtHUHAP2oQd9619SKz3nQCFXWSfLQYn4MoPNYQZJf","name":"GROKTIMUS / SOL","reserve":48241.105,"volume":2129.071302066,"reserveDrop":-0.012666012073414603,"volumeGrowth":-0.1861852498695955,"alert":false},{"address":"ASo1PdFe7jQWLT2vDt4Ry1qwubiTduQHwrwTSD2vV2PS","name":"WINSTON / SOL","reserve":21776.9571,"volume":503.8947694955,"reserveDrop":-0.014703401359878555,"volumeGrowth":-0.24379255945797776,"alert":false},{"address":"T8Mb3thRLA6TrrVfV1FKpBvKs2pYiuhkvCjY3Y7gxSZ","name":"FI / SOL","reserve":70265.9737,"volume":8839.7322233976,"reserveDrop":-0.01598372051830599,"volumeGrowth":-0.08706431340414614,"alert":false}]}</script>
+<script type="module">const rows = document.querySelector('#pools');
+const status = document.querySelector('#source');
+const filter = document.querySelector('#alerts');
+const usd = new Intl.NumberFormat('en', {style:'currency',currency:'USD',maximumFractionDigits:0});
+const percent = new Intl.NumberFormat('en', {style:'percent',signDisplay:'exceptZero',maximumFractionDigits:1});
+let pools = [];
+
+function render() {
+  rows.replaceChildren();
+  const selection = filter.checked ? pools.filter(pool => pool.alert) : pools;
+  if (!selection.length) {
+    const cell = rows.insertRow().insertCell();
+    cell.colSpan = 5;
+    cell.textContent = 'No matching observations.';
+    return;
+  }
+  for (const pool of selection) {
+    const row = rows.insertRow();
+    const reserveChange = pool.reserveDrop === null ? '—' : percent.format(-pool.reserveDrop);
+    const volumeChange = pool.volumeGrowth === null ? '—' : percent.format(pool.volumeGrowth);
+    const label = pool.alert ? 'Liquidity stress' : pool.reserveDrop === null || pool.volumeGrowth === null ? 'Insufficient baseline' : 'Below alert threshold';
+    [pool.name, usd.format(pool.reserve), reserveChange, volumeChange, label].forEach((value, index) => {
+      const cell = row.insertCell();
+      cell.textContent = value;
+      if (index === 4 && pool.alert) cell.className = 'alert';
+    });
+  }
+}
+
+async function load() {
+  try {
+    const data = JSON.parse(document.querySelector('#verified-data').textContent);
+    const when = new Date(data.observedAt ?? 0).toISOString();
+    status.textContent = data.source === 'sample' ? 'Sample mode · Synthetic data' :
+      data.source === 'snapshot' ? 'Verified historical observations · CoinGecko · ' + new Date(data.previousAt).toISOString() + ' → ' + when :
+        data.message;
+    pools = data.pools;
+  } catch {
+    status.textContent = 'Observations are unavailable.';
+    pools = [];
+  }
+  render();
+}
+filter.addEventListener('change', render);
+load();
+
+</script>
+</html>
