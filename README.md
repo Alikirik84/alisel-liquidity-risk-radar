@@ -26,6 +26,12 @@ This is not a full transaction history, a guarantee that no withdrawal occurred,
 
 Run the offline checks with `node --test test-evidence.mjs`.
 
+## Offline replay and audit trail
+
+Run `node replay.mjs --published index.html > replay-report.json` to reapply the alert rule to the public preview's archived deltas without API calls. This verifies rule application, not the raw historical feed. For chronological, separately captured input use `node replay.mjs --archive capture.json`. The JSON shape is `{snapshots:[{source,time,pools:[{address,name,reserve,volume}]}],transactions:[...optional getTransaction results]}`: time is Unix milliseconds, reserve and volume are USD; sources are `coingecko` or `sample` and cannot be mixed. Transaction records matched offline are explicitly archival, not independently verified by the command. The report keeps window, pool, trigger, missing baselines, and matching transaction provenance separate. Run `node --test test-evidence.mjs test-replay.mjs` for offline checks.
+
+See [Radar readiness and release gates](RADAR-AUDIT.md) before treating the preview or PR as live evidence.
+
 ## Public demo and screenshots
 
 - [Interactive demo](https://alikirik84.github.io/alisel-liquidity-risk-radar/). The hosted preview uses two timestamped CoinGecko Analyst observations, collected five minutes apart on 1 December 2026. 20 pool addresses matched; 17 had a usable comparison and 3 had a zero-volume baseline. None of the 17 crossed both thresholds.
