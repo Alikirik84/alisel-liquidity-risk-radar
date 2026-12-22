@@ -101,7 +101,13 @@ function parsePools(document) {
   });
 }
 
-function compareSnapshots(current, previous) {
+export const ALERT_RULE = Object.freeze({reserveDrop:0.20, volumeGrowth:0.30, maxGapMs:WINDOW_MS});
+export function isStressAlert(reserveDrop, volumeGrowth) {
+  return Number.isFinite(reserveDrop) && Number.isFinite(volumeGrowth) &&
+    reserveDrop >= ALERT_RULE.reserveDrop && volumeGrowth >= ALERT_RULE.volumeGrowth;
+}
+
+export function compareSnapshots(current, previous) {
   const elapsed = previous ? current.time - previous.time : 0;
   const usable = previous && elapsed > 0 && elapsed <= WINDOW_MS && current.source === previous.source;
   const history = new Map(usable ? previous.pools.map(pool => [pool.address, pool]) : []);
@@ -109,8 +115,7 @@ function compareSnapshots(current, previous) {
     const before = history.get(pool.address);
     const reserveDrop = before?.reserve > 0 ? (before.reserve - pool.reserve) / before.reserve : null;
     const volumeGrowth = before?.volume > 0 ? (pool.volume - before.volume) / before.volume : null;
-    const alert = reserveDrop !== null && volumeGrowth !== null &&
-      reserveDrop >= 0.20 && volumeGrowth >= 0.30;
+    const alert = isStressAlert(reserveDrop, volumeGrowth);
     return { ...pool, previousReserve:before?.reserve ?? null, reserveDrop, volumeGrowth, alert };
   }).sort((a, b) => Number(b.alert) - Number(a.alert) || (b.reserveDrop ?? -Infinity) - (a.reserveDrop ?? -Infinity));
 }
@@ -150,8 +155,9 @@ const files = new Map([
   ['/ui.js', ['ui.js','text/javascript; charset=utf-8']]
 ]);
 
+const direct = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 let history = [];
-if (!sample) {
+if (direct && !sample) {
   try {
     history = JSON.parse(await readFile(stateFile, 'utf8'));
     if (!Array.isArray(history)) throw new Error('Invalid snapshot file');
@@ -190,7 +196,7 @@ function collect() {
   return pending;
 }
 
-if (!sample && key) {
+if (direct && !sample && key) {
   collect();
   setInterval(collect, refreshMs).unref();
 }
@@ -241,7 +247,7 @@ async function evidenceFor(url) {
   } finally { evidencePending = false; }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) createServer(async (req, res) => {
+if (direct) createServer(async (req, res) => {
   const path = req.url?.split('?')[0];
   res.setHeader('X-Content-Type-Options', 'nosniff');
   if (path === '/api/evidence' && req.method === 'GET') {
