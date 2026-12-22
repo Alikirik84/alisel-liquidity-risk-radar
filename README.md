@@ -18,8 +18,16 @@ The data is specific to Solana DEX pools. Comparisons join snapshots by pool add
 
 An alert requires at least 20% lower USD-valued reserves and 30% higher trailing five-minute volume versus the previous observation. A stale comparison window longer than 30 minutes is excluded. Reserve values change when token prices change, even without withdrawals. The thresholds are illustrative, and results are not trading signals.
 
+## Withdrawal evidence (optional)
+
+In the local/live dashboard, the Evidence column explains the USD/volume rule and the two observation times. For live alerts, opt in with `RADAR_SOLANA_EVIDENCE=1` and click **Check Solana (Orca)**. This sends a read-only request to Solana's public mainnet RPC. No account, wallet or extra CoinGecko calls are needed. The check reads at most six recent signatures for the pool and looks for a finalized, successful top-level Orca Whirlpool LiquidityDecreased event with a positive token outflow and a matching pool and time window. Supported events link to Solana Explorer.
+
+This is not a full transaction history, a guarantee that no withdrawal occurred, or proof that an observed withdrawal caused the USD change. Other protocols, inner Orca invocations, unavailable records and missed events stay unconfirmed. The check is rate-limited and off by default. Sample data never calls RPC or shows a transaction link. The public historical preview does not run the live check.
+
+Run the offline checks with `node --test test-evidence.mjs`.
+
 ## Public demo and screenshots
 
-- [Interactive demo](https://alikirik84.github.io/alisel-liquidity-risk-radar/). The hosted preview uses two timestamped CoinGecko Analyst observations, collected five minutes apart on 1 December 2026. All 20 matching pools were comparable; none crossed both alert thresholds during that interval.
+- [Interactive demo](https://alikirik84.github.io/alisel-liquidity-risk-radar/). The hosted preview uses two timestamped CoinGecko Analyst observations, collected five minutes apart on 1 December 2026. 20 pool addresses matched; 17 had a usable comparison and 3 had a zero-volume baseline. None of the 17 crossed both thresholds.
 - [Screenshot: verified Solana observations](https://alikirik84.github.io/alisel-liquidity-risk-radar/screenshots.html#verified-pools).
 - [Screenshot: clearly labeled synthetic alert](https://alikirik84.github.io/alisel-liquidity-risk-radar/screenshots.html#sample-alert).
